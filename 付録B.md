@@ -26,6 +26,28 @@ Daydreamには手に持って操作できるコントローラーがあります
 
 それでは実際にコントローラーを使った操作を5章のプロジェクトに組み込んでいきます。SDK自体はCardboardもDaydreamも同じGoogle VR SDK for Unityを使います。5章のプロジェクトができていれば、すでに必要なアセットをインポートしてあるはずです（5章のプロジェクトをまだ完成させていない場合は、完成させてから本稿に取り組みましょう）。
 
+### B.3.0 使用するUnityのバージョンと設定
+
+コントローラーを使用するにはDaydreamに対応したTechnology Preview版のUnityを使用する必要があります。[こちら](https://unity3d.com/jp/partners/google/daydream)からダウンロードしてインストールしてください。
+
+※ 2016年11月時点ではTechnology Preview版となっていますが、Unityのバージョン5.6から正式に組み込まれる予定とのことです。
+
+設定で必要なのは、Android用アプリとしてのビルド設定と［Virtual Reality Supported］のチェックボックスをONにすることです。（DaydreamのTechnology Preview版より前のバージョンではこのチェックボックスはOFFにしていました）
+
+1.  Unityでプロジェクトを開き、メインメニューの［File］→［Build  Settings...］を選択します。
+
+2.  ［Scenes In Build］に現在のシーンがない場合は、［Add Open Scenes］をクリックします。
+
+3.  左側のPlatformの一覧から［Android］を選択して、［Switch Platform］をクリックします。
+
+4.  それから、［Player Settings...］をクリックします。InspectorパネルにPlayer Settingsが表示されます。
+
+5. ［Other Settings］の中にある［Virtual Reality Supported］のチェックをONにします 。
+
+6. ［Virtual Reality Supported］チェックボックスの下に［Daydream］の文字が表示されていることも確認します。もしなければ［＋］ボタンを押して選択肢の中から追加します。
+
+![図B-1.5 Virtual Reality Supportedのチェックボックス](images/ch13b/vr_support_checkbox.png)
+
 ### B.3.1 ポインティングデバイスとして使う
 
 5章で取り組んだUIの実装では、頭を動かすことで視線をダッシュボード上のボタンに合わせるという操作をしていました。ここではコントローラーをポインティングデバイスとして扱えるようにしてみましょう。
