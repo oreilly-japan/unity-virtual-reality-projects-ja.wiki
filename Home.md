@@ -1,1 +1,6 @@
-Welcome to the unity-virtual-reality-projects-ja wiki!
+# UnityによるVRアプリケーション開発
+
+SDKの更新等、最新の状況を反映した日本語版巻末付録の本文を公開しております。
+
+* [付録A](付録A) Gear VR用のビルドとタッチパッドからの入力
+* [付録B](付録B) Daydreamコントローラーを使ってみる
