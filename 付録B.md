@@ -184,7 +184,7 @@ VRで試してみましょう。5章と同様に、頭を動かして下を向�
 
 2.  Hierarchyパネルで`GameController`を選択し、InspectorパネルのExt Controller Execute (Script)コンポーネントのExtControllerExecuteをダブルクリックしてエディターで開いてスクリプトを編集します。
 
-`ExtControllerExecute.cs`スクリプトを次のように修正します（太字の行を追加します）。
+`ExtControllerExecute.cs`スクリプトを次のように修正します（+から始まる緑色の行を追加します。行頭の+は入力しないでください）。
 
 ```diff
 using UnityEngine;
@@ -299,7 +299,7 @@ VRで試してみましょう。散水ホースをONにして水が噴き出し�
 
 1.  Hierarchyパネルで`GameController`を選択し、InspectorパネルのExt Controller Execute (Script)コンポーネントのExtControllerExecuteをダブルクリックしてエディターで開いてスクリプトを編集します。
 
-`ExtControllerExecute.cs`スクリプトは次のように修正します（太字の行を追加します）。
+`ExtControllerExecute.cs`スクリプトは次のように修正します（+から始まる緑色の行を追加します。行頭の+は入力しないでください）。
 
 ```diff
 using UnityEngine;

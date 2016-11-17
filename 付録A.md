@@ -99,7 +99,7 @@ Gear VRで動作させることに成功はしましたが、これだけでは�
 
 2.  Hierarchyパネルで`MeMyselfEye`を選択した状態で、InspectorパネルのJumpGestureをダブルクリックしてエディターで開きます。
 
-`JumpGesture.cs`を次のように修正します（太字の行を追加します）。
+`JumpGesture.cs`を次のように修正します（+から始まる緑色の行を追加します。行頭の+は入力しないでください）。
 
 ```diff
 using UnityEngine;
