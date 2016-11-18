@@ -55,15 +55,15 @@ Daydream対応端末、ヘッドセット、およびコントローラーが無
 2. 画面中央の下の方にある歯車アイコンを押します。
 3. ダイアログが表示されるので、`セットアップ`を押します。
 
-    ![Google VR セットアップ](img/GoogleVR_Setting_0.png)
+    ![Google VR セットアップ](images/GoogleVR_Setting_0.png)
 
 4. Google VR の設定画面が表示されます。ここでバージョン表示の部分を7回タップしてデベロッパー用オプションを表示させます。
 
-    ![Google VRの設定](img/GoogleVR_Setting_1.png)
+    ![Google VRの設定](images/GoogleVR_Setting_1.png)
 
 5. `デベロッパーの設定`が表示されるので、`コントローラー エミュレーター端末`を選択します。
 
-    ![Google VRの設定 デベロッパー](img/GoogleVR_Setting_2.png)
+    ![Google VRの設定 デベロッパー](images/GoogleVR_Setting_2.png)
 
 6. リストから先ほどペアリングしたコントローラー用端末を選択します。
 7. アプリを一旦終了します（最近起動したアプリの一覧から、このDaydream用アプリを横にスワイプして完全に終了させます）
