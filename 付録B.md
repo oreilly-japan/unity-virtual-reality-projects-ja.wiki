@@ -8,13 +8,13 @@
 
 Googleは2016年5月に開催されたGoogle I/OにてVRの新しいプラットフォームを発表しました。Googleはすでに2014年から本書でも扱っているCardboardというVRプラットフォームを展開していましたが、Daydreamはより良いVR体験を得るための高性能なモバイル端末の仕様と、それを装着するためのヘッドセット、そして手元でコンテンツを操作するためのコントローラーから構成されます。ハードウェアの発売は2016年の秋の予定ですが[(注1)](#note0)、CardboardとDaydreamに対応するSDK（Cardboard SDKからGoogle VR SDKと名前が変わりました）はすでに公開されています。
 
-<a name="note0">注1:</a> 2016年10月4日に[対応ヘッドセットと端末が正式に発表](https://vr.google.com/daydream/)されました。
+<a name="note0">注1:</a> 2016年10月4日に[対応ヘッドセットと端末が正式に発表](https://vr.google.com/daydream/)されました。Daydream対応の端末も徐々に増えてきており、筆者はDaydream ViewとMoto Zの組合せで検証しています。
 
 本稿では、Daydreamの解説も兼ねて5章で作成したダッシュボードのUIを視線の代わりにDaydreamのコントローラーを使って操作するよう改造し、さらにゾンビのEthanを撃退するための散水ホースの向きと位置も操作できるようにしてみます。
 
 ## B.2 コントローラー
 
-Daydreamには手に持って操作できるコントローラーがあります。2016年5月時点で公開されている情報では、このコントローラーはタッチパッド（クリック機能付き）、アプリケーションボタン、再センタリングボタンの3つのボタンと、回転と方向を高い精度で取得できるセンサーを備えています。これらの操作をUnityのプロジェクトで扱う際にはGoogle VR SDK for Unityの`GvrControllerMain`というプレハブをシーンの中に追加して使用します（本稿執筆時点ではまだコントローラーの実物に触れることはできませんが、VRアプリを実行する端末とは別のAndroid端末にインストールして使うことができる[コントローラーのエミュレーター](https://developers.google.com/vr/concepts/controller-emulator)で試すことができるようになっています [(注2)](#note1)。
+Daydreamには手に持って操作できるコントローラーがあります。このコントローラーはタッチパッド（クリック機能付き）、アプリケーションボタン、ホーム（再センタリング機能も持つ）ボタンの3つのボタンと、回転と方向を高い精度で取得できるセンサーを備えています。これらの操作をUnityのプロジェクトで扱う際にはGoogle VR SDK for Unityの`GvrControllerMain`というプレハブをシーンの中に追加して使用します（コントローラーの実機の代わりに、VRアプリを実行する端末とは別のAndroid端末にインストールして使うことができる[コントローラーのエミュレーター](https://developers.google.com/vr/concepts/controller-emulator)でも試すことができるようになっています [(注2)](#note1)。）
 
 <a name="note1">注2:</a> コントローラーのエミュレーター設定方法は、[Daydreamコントローラーのテスト環境の設定](Daydreamコントローラー)を参照してください。
 
@@ -31,11 +31,11 @@ Daydreamには手に持って操作できるコントローラーがあります
 
 ### B.3.0 使用するUnityのバージョンと設定
 
-コントローラーを使用するにはDaydreamに対応したTechnology Preview版のUnityを使用する必要があります。[こちら](https://unity3d.com/jp/partners/google/daydream)からダウンロードしてインストールしてください。
+Daydream用のビルドにはUnityのバージョン5.6以降を使用する必要があります。
 
-※ 2016年11月時点ではTechnology Preview版となっていますが、Unityのバージョン5.6から正式に組み込まれる予定とのことです。
+※ これまではDaydream用のビルドにはUnityの5.4.2がベースのDaydream technical preview版を使用していましたが、2017年3月31日に正式にDaydreamにネイティブ対応したUnity 5.6の正式版がリリースされました。
 
-設定で必要なのは、Android用アプリとしてのビルド設定と［Virtual Reality Supported］のチェックボックスをONにすることです。（DaydreamのTechnology Preview版より前のバージョンではこのチェックボックスはOFFにしていました）
+設定で必要なのは、Android用アプリとしてのビルド設定と［Virtual Reality Supported］のチェックボックスをONにすることです。（以前のバージョンではこのチェックボックスはOFFにしていましたが、Unityがバージョン5.6でDaydreamにネイティブ対応したことにより、今後はこの設定が必要になります）
 
 1.  Unityでプロジェクトを開き、メインメニューの［File］→［Build  Settings...］を選択します。
 
