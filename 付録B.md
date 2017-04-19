@@ -155,15 +155,15 @@ using UnityEngine;
 using System.Collections;
 
 public class Clicker {
-
-  public bool clicked () {
-  #if (UNITY_ANDROID)
-    return GvrController.ClickButtonDown; // Daydreamコントローラーのタッチパッドのクリック
-  #else
-    return Input.anyKeyDown;
-  #endif
-  }
-
+    public bool clicked() {
+        bool triggerDown = Input.anyKeyDown;
+#if UNITY_HAS_GOOGLEVR && (UNITY_ANDROID || UNITY_EDITOR)
+        // Google VRにネイテイブ対応したUnityで且つ、AndroidもしくはUnityのエディタ上の場合
+        // Daydreamコントローラーのタッチパッドボタンの状態を取得
+        triggerDown |= GvrController.ClickButtonDown;
+#endif
+        return triggerDown;
+    }
 }
 ```
 
