@@ -75,18 +75,12 @@ using System.Collections;
 
 public class Clicker {
     public bool clicked() {
-        bool triggerDown = Input.anyKeyDown;
-#if UNITY_HAS_GOOGLEVR && (UNITY_ANDROID || UNITY_EDITOR)
-        // Google VRにネイテイブ対応したUnityで且つ、AndroidもしくはUnityのエディタ上の場合
-        // Daydreamコントローラーのタッチパッドボタンの状態を取得
-        triggerDown |= GvrController.ClickButtonDown;
-#endif
-        return triggerDown;
+        return Input.anyKeyDown;
     }
 }
 ```
 
-Gear VRのタッチパッドは、Unityでは基本的なキータッチの一つとして認識されるようになっているため`Input.anyKeyDown`で状態を取得できます。
+Gear VRのタッチパッドは、Unityでは基本的なキータッチの一つとして認識されるようになっているため`Input.anyKeyDown`で状態を取得できます。ここではGoogle Cardboard用に`#if (UNITY_ANDROID || UNITY_IPHONE)`と場合分けしていた部分は削除してあります。
 
 VRで試してみましょう。
 
