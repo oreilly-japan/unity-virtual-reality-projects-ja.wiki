@@ -9,6 +9,7 @@
 Googleは2016年5月に開催されたGoogle I/OにてVRの新しいプラットフォームを発表しました。Googleはすでに2014年から本書でも扱っているCardboardというVRプラットフォームを展開していましたが、Daydreamはより良いVR体験を得るための高性能なモバイル端末の仕様と、それを装着するためのヘッドセット、そして手元でコンテンツを操作するためのコントローラーから構成されます。ハードウェアの発売は2016年の秋の予定ですが[(注1)](#note0)、CardboardとDaydreamに対応するSDK（Cardboard SDKからGoogle VR SDKと名前が変わりました）はすでに公開されています。
 
 <a name="note0">注1:</a> 2016年10月4日に[対応ヘッドセットと端末が正式に発表](https://vr.google.com/daydream/)されました。Daydream対応の端末も徐々に増えてきており、筆者はDaydream ViewとMoto Zの組合せで検証しています。
+さらに2018年5月にはスタンドアロンのDaydreamヘッドセットである[Lenovo Mirage Solo](https://www3.lenovo.com/jp/ja/vr-smartdevices/augmented-reality/lenovo-mirage-solo/Mirage-Solo/p/ZZIRZRHVR01)が発売されました。こちらは6DoF（回転だけでなく、前後左右と上下）のポジショントラッキング機能を備えています。その対応方法についても[こちら](#fig_b_3)に追記しました。
 
 本稿では、Daydreamの解説も兼ねて5章で作成したダッシュボードのUIを視線の代わりにDaydreamのコントローラーを使って操作するよう改造し、さらにゾンビのEthanを撃退するための散水ホースの向きと位置も操作できるようにしてみます。
 
@@ -31,11 +32,9 @@ Daydreamには手に持って操作できるコントローラーがあります
 
 ### B.3.0 使用するUnityのバージョンと設定
 
-Daydream用のビルドにはUnityのバージョン5.6以降を使用する必要があります。
+Daydream用のビルドにはUnityの2017.4以降のバージョンが推奨されています。
 
-※ これまではDaydream用のビルドにはUnityの5.4.2がベースのDaydream technical preview版を使用していましたが、2017年3月31日に正式にDaydreamにネイティブ対応したUnity 5.6の正式版がリリースされました。
-
-設定で必要なのは、Android用アプリとしてのビルド設定と［Virtual Reality Supported］のチェックボックスをONにすることです。（以前のバージョンではこのチェックボックスはOFFにしていましたが、Unityがバージョン5.6でDaydreamにネイティブ対応したことにより、今後はこの設定が必要になります）
+設定で必要なのは、Android用アプリとしてのビルド設定と［Virtual Reality Supported］のチェックボックスをONにすることです。（紙面のバージョンではこのチェックボックスはOFFにしていましたが、Unityがバージョン5.6でDaydreamにネイティブ対応したことにより、この設定が必要になります）
 
 1.  Unityでプロジェクトを開き、メインメニューの［File］→［Build  Settings...］を選択します。
 
@@ -45,13 +44,24 @@ Daydream用のビルドにはUnityのバージョン5.6以降を使用する必�
 
 4.  それから、［Player Settings...］をクリックします。InspectorパネルにPlayer Settingsが表示されます。
 
-5. ［Other Settings］の中にある［Virtual Reality Supported］のチェックをONにします 。
+5. ［XR Settings］の中にある［Virtual Reality Supported］のチェックをONにします 。
 
-6. [図B-2](#fig_b_2)のように［Virtual Reality Supported］チェックボックスの下に［Daydream］の文字が表示されていることも確認します。もしなければ［＋］ボタンを押して選択肢の中から追加します。
+6. [図B-2](#fig_b_2)のように［Virtual Reality Supported］チェックボックスの下の［Virtual Reality SDKs］に［Daydream］の文字が表示されていることも確認します。もしなければ［＋］ボタンを押して選択肢の中から追加します。
 
-![図B-2 Virtual Reality Supportedのチェックボックス](images/ch13b/vr_support_checkbox.png)
+![図B-2 Virtual Reality Supportedのチェックボックス](images/ch13b/xr_settings_1.png)
 
 <a name="fig_b_2">図B-2</a> Virtual Reality Supportedのチェックボックス
+
+7. スタンドアロンDaydreamヘッドセットのポジショントラッキングを使用する場合は[図B-3](#fig_b_3)のように［Positional Head Tracking］を［Supported］もしくは［Required］に設定します
+
+    - Disabled … ポジショントラッキングを使用しない（どのデバイスでも回転操作のみ有効な状態で動作する）
+    - Supported … ポジショントラッキングを使用する（対応デバイスではポジショントラッキングが有効な状態で動作し、非対応デバイスでは回転動作のみ有効な状態で動作する）
+    - Required … ポジショントラッキングを使用する（対応デバイスではポジショントラッキングが有効な状態で動作し、非対応デバイスでの動作は許可しない）
+
+![図B-3 Positional Head Trackingの選択肢](images/ch13b/xr_settings_2.png)
+
+<a name="fig_b_3">図B-3</a> Positional Head Trackingの選択肢
+
 
 ### B.3.1 ポインティングデバイスとして使う
 
@@ -171,11 +181,11 @@ Hierarchyパネルで`GameController`を選択した状態で、Inspectorパネ�
 
 VRで試してみましょう。5章と同様に、頭を動かして下を向く動作を素早く行うとダッシュボードが現れます。今度はさらに頭を動かして視線をボタンに合わせるのではなく、コントローラーのタッチパッドをタッチしながら向きを変えてカーソルをボタンに合わせます。ボタンがハイライトされたらタッチパッドをさらに押し込みます（コントローラーのエミュレーターの場合はダブルタップ）。散水ホースのON/OFFができるようになったはずです。
 
-[図B-3](#fig_b_3)はダッシュボード上のボタンにコントローラーを操作してポインターを合わせている様子です。
+[図B-4](#fig_b_4)はダッシュボード上のボタンにコントローラーを操作してポインターを合わせている様子です。
 
 ![図B-3 ダッシュボードとコントローラーで操作されるカーソル](images/ch13b/fig13b02.png)
 
-<a name="fig_b_3">図B-3</a> ダッシュボードとコントローラーで操作されるカーソル
+<a name="fig_b_4">図B-4</a> ダッシュボードとコントローラーで操作されるカーソル
 
 ### B.3.2 散水ホースの向きを操作する
 
@@ -422,10 +432,17 @@ public class ExtControllerExecute : MonoBehaviour {
 }
 ```
 
-VRで試してみましょう。コントローラーで散水ホースの向きだけでなく、そのタッチパッドに指をタッチしながらスライドすると散水ホースの位置が動くようになったはずです。[図B-4](#fig_b_4)は散水ホースの位置と向きをコントローラーで操って、迫り来るEthanを撃退している様子です。
+VRで試してみましょう。コントローラーで散水ホースの向きだけでなく、そのタッチパッドに指をタッチしながらスライドすると散水ホースの位置が動くようになったはずです。[図B-5](#fig_b_5)は散水ホースの位置と向きをコントローラーで操って、迫り来るEthanを撃退している様子です。
 
-![図B-4 散水ホースの位置と向きを変えてEthanを撃退](images/ch13b/fig13b03.png)
 
-<a name="fig_b_4">図B-4</a> 散水ホースの位置と向きを変えてEthanを撃退
+![図B-5 散水ホースの位置と向きを変えてEthanを撃退](images/ch13b/fig13b03.png)
+
+<a name="fig_b_5">図B-5</a> 散水ホースの位置と向きを変えてEthanを撃退
+
+また、スタンドアロンのDaydreamヘッドセットでポジショントラッキングを有効にした場合は、上下左右にも動けることを活かして、[図B-6](#fig_b_6)のように物陰に隠れながらEthanを攻撃することができるようになります。
+
+![図B-6 物陰に隠れてEthanを攻撃](images/ch13b/daydream_6dof.png)
+
+<a name="fig_b_6">図B-5</a> 物陰に隠れてEthanを攻撃
 
 いかがでしょうか。VRの世界の中のものを操作できると楽しくなってきますね。Cardboardではトリガーボタンを押す操作があるのみでしたが、コントローラーを使ってさまざまな操作ができるようになることでVRの体験性が一気に高まったと思います。
